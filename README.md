@@ -1,42 +1,41 @@
-# Nuxt 3 Minimal Starter
+# Mastering Nuxt 3
 
-Look at the [nuxt 3 documentation](https://v3.nuxtjs.org) to learn more.
+Welcome to the Mastering Nuxt 3 code repo!
+
+The finished app is here on the `main` branch.
+
+Each lesson has it's own dedicated branch if you'd like to explore or check out the code at that specific point. eg. [lesson 5-3](https://github.com/MasteringNuxt/mastering-nuxt-3/tree/5-3). Just append `/tree/<lesson>` to the end of the GitHub URL to access a specific branch directly. For example, to get to the branch for lesson `5-3` we'd go to `https://github.com/MasteringNuxt/mastering-nuxt-3/tree/5-3`.
 
 ## Setup
 
-Make sure to install the dependencies:
+You will need to add your own `.env` file and fill with the appropriate variables.
 
-```bash
-# yarn
-yarn install
+Here are the relevant lessons:
 
-# npm
-npm install
+- Supabase: [Lesson 4-5](https://masteringnuxt.com/nuxt3/lessons/4-5-adding-environment-variables)
+- Prisma: [Lesson 5-9](https://masteringnuxt.com/nuxt3/lessons/5-9-setting-up-prisma)
+  - Note: the details on setting up Prisma have changed somewhat. You'll need to add `DIRECT_DB_URL` and `DATABASE_URL`to your`.env` file following [these instructions](https://supabase.com/partners/integrations/prisma#connection-pooling-with-supabase).
+- Stripe: [Lesson 7-7](https://masteringnuxt.com/nuxt3/lessons/7-7-setting-up-stripe)
 
-# pnpm
-pnpm install --shamefully-hoist
+Your `.env` file will have these fields:
+
+```
+SUPABASE_URL=""
+SUPABASE_KEY=""
+DIRECT_DB_URL=""
+DATABASE_URL=""
+NUXT_PUBLIC_STRIPE_KEY=""
+NUXT_STRIPE_SECRET=""
 ```
 
-## Development Server
+## Deploying to Netlify
 
-Start the development server on http://localhost:3000
+There is an included `netlify.toml` that has build and deploy instructions so you don't need to configure much on Netlify itself.
 
-```bash
-npm run dev
-```
+It's important that the `build` command in `package.json` also includes `prisma generate` and that we include `prisma` as a dependency. Otherwise, the Prisma client will not generate correctly.
 
-## Production
+## Running locally
 
-Build the application for production:
+First, install dependencies with `pnpm install`, then run `pnpm dev`.
 
-```bash
-npm run build
-```
-
-Locally preview production build:
-
-```bash
-npm run preview
-```
-
-Checkout the [deployment documentation](https://v3.nuxtjs.org/guide/deploy/presets) for more information.
+On later lessons that include Prisma, you'll need to run `prisma generate` after installing dependencies. It's _supposed_ to automatically do this after installing, but can be quite flaky.
