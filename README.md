@@ -1,5 +1,8 @@
 # Mastering Nuxt 3
 
+Este repo es mi versión de práctica basada en el curso "Mastering Nuxt 3".
+Todo el crédito del código original es para [el autor](https://github.com/MasteringNuxt/mastering-nuxt-3#).
+
 Welcome to the Mastering Nuxt 3 code repo!
 
 The finished app is here on the `main` branch.
